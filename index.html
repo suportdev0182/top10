@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14213d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Top 10 em alta no Brasil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f3ee; --surface:#ffffff; --ink:#14213d; --muted:#5b6478; --line:#dcd8cc;
+  --accent:#ffd23f; --accent-ink:#14213d; --chip:#ebe8de;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1424; --surface:#172038; --ink:#f1efe8; --muted:#a3adc4; --line:#2a3552;
+    --accent:#ffd23f; --accent-ink:#14213d; --chip:#1f2a47;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1424; --surface:#172038; --ink:#f1efe8; --muted:#a3adc4; --line:#2a3552;
+  --accent:#ffd23f; --accent-ink:#14213d; --chip:#1f2a47;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:2rem;line-height:1.1;margin:8px 0 6px;letter-spacing:-.02em}
+.sub{color:var(--muted);margin:0 0 18px;font-size:.95rem}
+.date{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:.85rem;padding:3px 10px;border-radius:999px}
+.tabs{display:flex;gap:4px;background:var(--chip);padding:4px;border-radius:12px;margin:0 0 12px}
+.tab{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:.9rem;padding:9px 6px;border-radius:9px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.tab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-weight:600;font-size:.9rem;padding:8px 14px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.install button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+li{display:grid;grid-template-columns:52px 1fr;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 10px;align-items:start}
+.pos{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:2.4rem;line-height:1;text-align:center;color:var(--ink)}
+li:nth-child(-n+3) .pos{background:var(--accent);color:var(--accent-ink);border-radius:10px;padding:6px 0}
+.name{font-weight:600;font-size:1.05rem;margin:0 0 2px;line-height:1.3}
+.meta{margin:0;color:var(--muted);font-size:.88rem}
+.why{margin:6px 0 0;font-size:.92rem}
+.tag{display:inline-block;background:var(--chip);border-radius:6px;padding:1px 8px;font-size:.8rem;font-weight:600;margin-right:6px}
+.buy{display:inline-block;margin-top:10px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:.9rem;text-decoration:none;padding:9px 14px;border-radius:10px}
+.buy:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.note{margin-top:22px;padding:14px;border-left:4px solid var(--accent);background:var(--surface);border-radius:0 10px 10px 0;font-size:.88rem;color:var(--muted)}
+.note strong{color:var(--ink)}
+details{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;font-size:.92rem}
+.foot{margin-top:18px;font-size:.8rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <span class="date" id="date">Atualizado em 28/11/2026</span>
+  <h1>Top 10 em alta no Brasil</h1>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Loja"></div>
+  <p class="sub" id="sub"></p>
+
+  <div class="chips" id="chips" role="group" aria-label="Filtrar por categoria"></div>
+  <ol id="list"></ol>
+
+  <div class="note" id="note"></div>
+
+  <details>
+    <summary>Como instalar no celular</summary>
+    <p><strong>iPhone:</strong> abra o link no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”.</p>
+    <p><strong>Android:</strong> abra no Chrome, toque no menu (⋮) e escolha “Instalar app” ou “Adicionar à tela inicial”.</p>
+  </details>
+
+  <details>
+    <summary>Como atualizar o ranking</summary>
+    <p>Peça no chat: “atualiza o ranking de hoje”. Eu pesquiso de novo e republico neste mesmo link.</p>
+  </details>
+
+  <p class="foot">Alguns links podem render comissão ao dono do app, sem custo extra para você.</p>
+  <p class="foot" id="src"></p>
+</main>
+
+<script>
+var q=encodeURIComponent;
+var PLATS={
+ml:{name:"Mercado Livre",buy:"Ver no Mercado Livre",
+ url:function(t){return "https://lista.mercadolivre.com.br/"+q(t.toLowerCase()).replace(/%20/g,"-");},
+ sub:"O que mais vendeu na Black Friday 2026 (parcial de 27/11, da meia-noite ao meio-dia).",
+ note:"<strong>Como ler esta lista:</strong> o Mercado Livre divulgou os líderes em unidades (papel higiênico, hidratante, amaciante e shampoo) e em faturamento (console, TV, celular, lava e seca), sem números exatos. A ordem é uma escolha editorial.",
+ src:"Fontes: balanço parcial do Mercado Livre de 27/11/2026, via Exame, E-Commerce Brasil e Terra.",
+ cats:["Todos","Casa e mercado","Beleza","Eletrônicos e jogos","Eletrodomésticos"],
+ items:[
+ {n:"Papel higiênico",c:"Casa e mercado",m:"Líder em unidades",w:"Produto mais vendido em quantidade na Black Friday."},
+ {n:"Creme hidratante",c:"Beleza",m:"Topo em unidades",w:"Entre os itens mais vendidos em quantidade."},
+ {n:"Amaciante de roupas",c:"Casa e mercado",m:"Topo em unidades",w:"Entre os itens mais vendidos em quantidade."},
+ {n:"Shampoo",c:"Beleza",m:"Topo em unidades",w:"Entre os itens mais vendidos em quantidade."},
+ {n:"Console PlayStation 5",c:"Eletrônicos e jogos",m:"Líder em faturamento",w:"Primeira vez que um videogame lidera o faturamento do Mercado Livre na Black Friday."},
+ {n:"Smart TV",c:"Eletrônicos e jogos",m:"2º em faturamento",w:"Vem logo atrás do console no ranking por valor vendido."},
+ {n:"iPhone 17 e iPhone 16e",c:"Eletrônicos e jogos",m:"Celulares, 3º em faturamento",w:"Os iPhones estão na lista de favoritos da categoria."},
+ {n:"Máquina lava e seca",c:"Eletrodomésticos",m:"Alto faturamento",w:"Está entre os destaques por valor de vendas."},
+ {n:"Geladeira Brastemp Frost Free 500 L",c:"Eletrodomésticos",m:"4º em faturamento (geladeiras)",w:"Geladeiras aparecem logo após os celulares por valor, e esse modelo está marcado como mais vendido."},
+ {n:"Nintendo Switch 2",c:"Eletrônicos e jogos",m:"Videogame",w:"Entre os favoritos de eletrônicos e jogos na campanha."}]},
+sp:{name:"Shopee",buy:"Ver na Shopee",
+ url:function(t){return "https://shopee.com.br/search?keyword="+q(t);},
+ sub:"O que mais vendeu na Black Friday 2026 (parcial de 27/11, primeiras 12 horas).",
+ note:"<strong>Como ler esta lista:</strong> a Shopee só confirmou o PlayStation 5 como líder em faturamento e não detalhou a ordem dos demais. Os outros itens são destaques divulgados pela empresa, em ordem editorial.",
+ src:"Fontes: balanço da Shopee de 27/11/2026, via TudoCelular, O Tempo, Times Brasil e E-Commerce Brasil.",
+ cats:["Todos","Eletrônicos e jogos","Eletrodomésticos","Natal e casa","Beleza"],
+ items:[
+ {n:"Console PlayStation 5",c:"Eletrônicos e jogos",m:"Líder em faturamento",w:"Repetiu o 1º lugar de 2025."},
+ {n:"Pisca-pisca de Natal",c:"Natal e casa",m:"Líder em pedidos",w:"Item com mais pedidos na semana anterior à Black Friday."},
+ {n:"Smart TV",c:"Eletrônicos e jogos",m:"Top 10 em faturamento",w:"Voltou ao top 10 depois de ficar de fora em 2025."},
+ {n:"Smartphone",c:"Eletrônicos e jogos",m:"Top 10 em faturamento",w:"Celulares estão entre os itens de maior valor vendidos."},
+ {n:"Geladeira",c:"Eletrodomésticos",m:"Top 10 em faturamento",w:"Aparece entre os dez itens que mais faturaram."},
+ {n:"Liquidificador",c:"Eletrodomésticos",m:"Top 10 em faturamento",w:"A Shopee diz ter vendido mais de 3 mil em uma hora."},
+ {n:"Ar-condicionado",c:"Eletrodomésticos",m:"Top 10 em faturamento",w:"A busca por ventilador também cresceu mais de 180%."},
+ {n:"Notebook gamer",c:"Eletrônicos e jogos",m:"Top 10 em faturamento",w:"Entre os itens de maior valor da campanha."},
+ {n:"Panetone",c:"Natal e casa",m:"Alta em pedidos",w:"Cerca de 32 vendidos por minuto, segundo a Shopee."},
+ {n:"Óleo de cabelo",c:"Beleza",m:"Beleza em alta",w:"Cuidados com o cabelo lideram a categoria de beleza."}]},
+ae:{name:"AliExpress",buy:"Ver no AliExpress",
+ url:function(t){return "https://pt.aliexpress.com/wholesale?SearchText="+q(t);},
+ sub:"Mais vendidos da lista da Black Friday do AliExpress, com preços vistos em 20/11/2026.",
+ note:"<strong>Como ler esta lista:</strong> o AliExpress não publica um ranking oficial. A ordem segue o número de vendidos informado por um site de cupons que consulta a lista da campanha. Os números e os preços mudam sem aviso.",
+ src:"Fonte: levantamento do site Cupom Desconto, com dados da lista da Black Friday do AliExpress (19 a 29/11/2026).",
+ cats:["Todos","Áudio e games","Informática","Esporte e bike"],
+ items:[
+ {n:"Topump TB2 Pro mini bomba elétrica para bicicleta",c:"Esporte e bike",m:"11.169 vendidos",w:"R$ 219,55 e avaliação de 96,7%."},
+ {n:"Tênis de corrida Li-Ning Red Hare 9 Pro",c:"Esporte e bike",m:"9.681 vendidos",w:"R$ 393,78 e avaliação de 97,1%."},
+ {n:"Memória RAM DDR4 CUSU 3200MHz para desktop",c:"Informática",m:"9.280 vendidos",w:"R$ 515,89 e avaliação de 95,9%."},
+ {n:"QCY MeloBuds N70 fone Bluetooth ANC",c:"Áudio e games",m:"7.903 vendidos",w:"R$ 279,87 e avaliação de 95,1%."},
+ {n:"SSD NVMe M.2 2280 Netac PCIe 3.0",c:"Informática",m:"7.218 vendidos",w:"R$ 221,08 e avaliação de 96,2%."},
+ {n:"Controle sem fio 8BitDo Ultimate 2",c:"Áudio e games",m:"6.954 vendidos",w:"R$ 278,56 e avaliação de 98,0%."},
+ {n:"Controle GameSir G7 Pro para Xbox e PC",c:"Áudio e games",m:"6.417 vendidos",w:"R$ 402,34 e avaliação de 98,9%."},
+ {n:"UGREEN Studio Pro headphone Bluetooth ANC",c:"Áudio e games",m:"5.898 vendidos",w:"R$ 233,26 e avaliação de 95,3%."},
+ {n:"Selim de bicicleta Ryet carbono",c:"Esporte e bike",m:"5.477 vendidos",w:"R$ 109,26 e avaliação de 95,9%."},
+ {n:"Gabinete externo UGREEN para SSD M.2",c:"Informática",m:"5.352 vendidos",w:"R$ 100,96 e avaliação de 97,5%."}]}
+};
+var ORDER=["ml","sp","ae"];
+var LINKS={};
+var plat="ml", current="Todos";
+var listEl=document.getElementById("list"), chipsEl=document.getElementById("chips"), tabsEl=document.getElementById("tabs");
+
+function render(){
+  var P=PLATS[plat], n=0;
+  listEl.innerHTML="";
+  P.items.forEach(function(it,i){
+    if(current!=="Todos"&&it.c!==current) return;
+    n++;
+    var li=document.createElement("li");
+    var pos=document.createElement("div"); pos.className="pos"; pos.textContent=(current==="Todos"?i+1:n);
+    var box=document.createElement("div");
+    var name=document.createElement("p"); name.className="name"; name.textContent=it.n;
+    var meta=document.createElement("p"); meta.className="meta";
+    var tag=document.createElement("span"); tag.className="tag"; tag.textContent=it.c;
+    meta.appendChild(tag); meta.appendChild(document.createTextNode(it.m));
+    var why=document.createElement("p"); why.className="why"; why.textContent=it.w;
+    var buy=document.createElement("a"); buy.className="buy"; buy.textContent=P.buy;
+    buy.href=LINKS[it.n]||P.url(it.n); buy.target="_blank"; buy.rel="noopener noreferrer sponsored";
+    box.appendChild(name); box.appendChild(meta); box.appendChild(why); box.appendChild(buy);
+    li.appendChild(pos); li.appendChild(box); listEl.appendChild(li);
+  });
+}
+function buildChips(){
+  chipsEl.innerHTML="";
+  PLATS[plat].cats.forEach(function(c){
+    var b=document.createElement("button");
+    b.className="chip"; b.type="button"; b.textContent=c;
+    b.setAttribute("aria-pressed",c===current?"true":"false");
+    b.addEventListener("click",function(){
+      current=c;
+      Array.prototype.forEach.call(chipsEl.children,function(x){x.setAttribute("aria-pressed",x.textContent===c?"true":"false");});
+      render();
+    });
+    chipsEl.appendChild(b);
+  });
+}
+function setPlat(k){
+  plat=k; current="Todos";
+  var P=PLATS[k];
+  Array.prototype.forEach.call(tabsEl.children,function(x){x.setAttribute("aria-selected",x.dataset.k===k?"true":"false");});
+  document.getElementById("sub").textContent=P.sub;
+  document.getElementById("note").innerHTML=P.note;
+  document.getElementById("src").textContent=P.src;
+  buildChips(); render();
+}
+ORDER.forEach(function(k){
+  var b=document.createElement("button");
+  b.className="tab"; b.type="button"; b.setAttribute("role","tab"); b.dataset.k=k; b.textContent=PLATS[k].name;
+  b.addEventListener("click",function(){setPlat(k);});
+  tabsEl.appendChild(b);
+});
+setPlat("ml");
+</script>
+</body>
+</html>
